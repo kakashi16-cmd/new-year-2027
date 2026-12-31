@@ -11,8 +11,8 @@ window.SITE_CONFIG = {
   // Target midnight in local time: Jan 1, 2027 00:00:00
   unlockAt: "2027-01-01T00:00:00",
   // Optional passcode for extra privacy (set to "" to disable passcode prompt)
-  passcode: "2027",
-  passcodeHint: "Our new year together",
+  passcode: "09/12/2026",
+  passcodeHint: "A special date (DD/MM/YYYY)",
 
   // Intro note shown first right after unsealing
   introTitle: "Happy New Year, Anuja!",

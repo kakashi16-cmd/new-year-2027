@@ -423,13 +423,35 @@
   document.getElementById("vinylTrackTitle").textContent = musicCfg.title || "Our Midnight Song";
   document.getElementById("vinylArtistName").textContent = musicCfg.artist || "Press play";
 
-  function toggleMusic() {
-    const isPlaying = window.NewYearFX.audio.toggle(musicCfg.audioSrc || "");
+  function syncMusicUI(isPlaying) {
     miniVinyl.classList.toggle("spinning", isPlaying);
     vinylDisc.classList.toggle("spinning", isPlaying);
     musicPillText.textContent = isPlaying ? "Pause Song" : "Play Song";
     letterPlayBtn.textContent = isPlaying ? "⏸ Pause Soundtrack" : "▶ Play Soundtrack";
   }
+
+  function toggleMusic() {
+    const isPlaying = window.NewYearFX.audio.toggle(musicCfg.audioSrc || "");
+    syncMusicUI(isPlaying);
+  }
+
+  async function tryAutoPlayMusic() {
+    if (window.NewYearFX.audio.isPlaying()) return;
+    const started = await window.NewYearFX.audio.start(musicCfg.audioSrc || "");
+    if (started) {
+      syncMusicUI(true);
+    }
+  }
+
+  // Attempt immediate autoplay on load, and unlock seamlessly on first interaction if browser blocks pre-gesture audio
+  tryAutoPlayMusic();
+  ["pointerdown", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      if (!window.NewYearFX.audio.isPlaying()) {
+        tryAutoPlayMusic();
+      }
+    }, { once: true });
+  });
 
   musicPillBtn.addEventListener("click", toggleMusic);
   letterPlayBtn.addEventListener("click", toggleMusic);
