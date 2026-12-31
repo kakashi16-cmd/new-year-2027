@@ -132,7 +132,7 @@
   });
 
   function requestUnlock() {
-    if (cfg.passcode) {
+    if (cfg.passcodeHash || cfg.passcode) {
       passcodeHintText.textContent = cfg.passcodeHint ? `Hint: ${cfg.passcodeHint}` : "Enter our secret code";
       passcodeInput.value = "";
       passcodeError.textContent = "";
@@ -147,9 +147,56 @@
     passcodeModal.classList.add("hidden");
   });
 
-  passcodeForm.addEventListener("submit", (e) => {
+  async function sha256Hex(bytes) {
+    const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  async function decryptConfigPayload(passcode) {
+    if (!cfg.encryptedPayloadB64 || !cfg.saltB64) return;
+    const salt = b64ToBytes(cfg.saltB64);
+    const cipher = b64ToBytes(cfg.encryptedPayloadB64);
+    const passBytes = new TextEncoder().encode(passcode);
+    const keystream = new Uint8Array(cipher.length + 32);
+    let offset = 0;
+    let counter = 0;
+    while (offset < cipher.length) {
+      const input = new Uint8Array(salt.length + passBytes.length + 4);
+      input.set(salt, 0);
+      input.set(passBytes, salt.length);
+      const dv = new DataView(input.buffer);
+      dv.setUint32(salt.length + passBytes.length, counter, false);
+      const block = new Uint8Array(await crypto.subtle.digest("SHA-256", input));
+      keystream.set(block, offset);
+      offset += block.length;
+      counter++;
+    }
+    const plain = new Uint8Array(cipher.length);
+    for (let i = 0; i < cipher.length; i++) plain[i] = cipher[i] ^ keystream[i];
+    const decoded = JSON.parse(new TextDecoder().decode(plain));
+    Object.assign(cfg, decoded);
+    renderPersonalContent();
+  }
+
+  passcodeForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (passcodeInput.value.trim() === String(cfg.passcode).trim()) {
+    const entered = passcodeInput.value.trim();
+    let ok = false;
+    if (cfg.passcodeHash) {
+      const hex = await sha256Hex(new TextEncoder().encode(entered));
+      ok = hex === cfg.passcodeHash;
+    } else {
+      ok = entered === String(cfg.passcode).trim();
+    }
+    if (ok) {
+      await decryptConfigPayload(entered);
       passcodeModal.classList.add("hidden");
       startRevealSequence();
     } else {
@@ -350,58 +397,65 @@
   );
 
   // ==================== INTRO, WRAPPED, BUCKET LIST, LETTER ====================
-  document.getElementById("introTitle").textContent = cfg.introTitle || "Happy New Year, My Love!";
-  document.getElementById("introBody").textContent = cfg.introBody || "";
+  function renderPersonalContent() {
+    document.getElementById("introTitle").textContent = cfg.introTitle || "Happy New Year, Anuja!";
+    document.getElementById("introBody").textContent = cfg.introBody || "";
 
-  const wrapped = cfg.wrapped || {};
-  document.getElementById("wrappedSubtitle").textContent = wrapped.subtitle || "";
-  const wrappedGrid = document.getElementById("wrappedGrid");
-  (wrapped.stats || []).forEach((s) => {
-    const card = document.createElement("div");
-    card.className = "wrapped-stat";
-    card.innerHTML = `<div class="wrapped-stat-label">${s.label}</div><div class="wrapped-stat-val">${s.value}</div>`;
-    wrappedGrid.appendChild(card);
-  });
-
-  document.getElementById("soundtrackTitle").textContent = wrapped.soundtrackTitle || "SOUNDTRACK";
-  const soundtrackCards = document.getElementById("soundtrackCards");
-  (wrapped.soundtrack || []).forEach((t) => {
-    const el = document.createElement("div");
-    el.className = "track-mini";
-    el.innerHTML = `<strong>${t.title}</strong><span>${t.artist}</span>`;
-    soundtrackCards.appendChild(el);
-  });
-
-  // Bucket List
-  const bucketListEl = document.getElementById("bucketListEl");
-  const savedBucket = JSON.parse(localStorage.getItem(STORAGE_KEYS.bucket) || "{}");
-  (cfg.bucketList || []).forEach((text, i) => {
-    const li = document.createElement("li");
-    li.className = "bucket-item" + (savedBucket[i] ? " done" : "");
-    li.innerHTML = `<span>${text}</span><span class="bucket-check">${savedBucket[i] ? "✓" : ""}</span>`;
-    li.addEventListener("click", () => {
-      savedBucket[i] = !savedBucket[i];
-      localStorage.setItem(STORAGE_KEYS.bucket, JSON.stringify(savedBucket));
-      li.classList.toggle("done", savedBucket[i]);
-      li.querySelector(".bucket-check").textContent = savedBucket[i] ? "✓" : "";
+    const wrapped = cfg.wrapped || {};
+    document.getElementById("wrappedSubtitle").textContent = wrapped.subtitle || "";
+    const wrappedGrid = document.getElementById("wrappedGrid");
+    wrappedGrid.innerHTML = "";
+    (wrapped.stats || []).forEach((s) => {
+      const card = document.createElement("div");
+      card.className = "wrapped-stat";
+      card.innerHTML = `<div class="wrapped-stat-label">${s.label}</div><div class="wrapped-stat-val">${s.value}</div>`;
+      wrappedGrid.appendChild(card);
     });
-    bucketListEl.appendChild(li);
-  });
 
-  // Letter & Music Player
-  const letter = cfg.letter || {};
-  document.getElementById("letterHeading").textContent = letter.heading || "Happy New Year, My Love!";
-  document.getElementById("letterSubheading").textContent = letter.subheading || "";
-  const letterBody = document.getElementById("letterBody");
-  (letter.paragraphs || []).forEach((p) => {
-    const pEl = document.createElement("p");
-    pEl.textContent = p;
-    letterBody.appendChild(pEl);
-  });
-  const signEl = document.createElement("div");
-  signEl.className = "letter-sign";
-  signEl.textContent = `${letter.closing || "Love,"} ${cfg.senderName || "Ayush"}`;
-  letterBody.appendChild(signEl);
+    document.getElementById("soundtrackTitle").textContent = wrapped.soundtrackTitle || "SOUNDTRACK";
+    const soundtrackCards = document.getElementById("soundtrackCards");
+    soundtrackCards.innerHTML = "";
+    (wrapped.soundtrack || []).forEach((t) => {
+      const el = document.createElement("div");
+      el.className = "track-mini";
+      el.innerHTML = `<strong>${t.title}</strong><span>${t.artist}</span>`;
+      soundtrackCards.appendChild(el);
+    });
+
+    // Bucket List
+    const bucketListEl = document.getElementById("bucketListEl");
+    bucketListEl.innerHTML = "";
+    const savedBucket = JSON.parse(localStorage.getItem(STORAGE_KEYS.bucket) || "{}");
+    (cfg.bucketList || []).forEach((text, i) => {
+      const li = document.createElement("li");
+      li.className = "bucket-item" + (savedBucket[i] ? " done" : "");
+      li.innerHTML = `<span>${text}</span><span class="bucket-check">${savedBucket[i] ? "✓" : ""}</span>`;
+      li.addEventListener("click", () => {
+        savedBucket[i] = !savedBucket[i];
+        localStorage.setItem(STORAGE_KEYS.bucket, JSON.stringify(savedBucket));
+        li.classList.toggle("done", savedBucket[i]);
+        li.querySelector(".bucket-check").textContent = savedBucket[i] ? "✓" : "";
+      });
+      bucketListEl.appendChild(li);
+    });
+
+    // Letter
+    const letter = cfg.letter || {};
+    document.getElementById("letterHeading").textContent = letter.heading || "Happy New Year, Anuja!";
+    document.getElementById("letterSubheading").textContent = letter.subheading || "";
+    const letterBody = document.getElementById("letterBody");
+    letterBody.innerHTML = "";
+    (letter.paragraphs || []).forEach((p) => {
+      const pEl = document.createElement("p");
+      pEl.textContent = p;
+      letterBody.appendChild(pEl);
+    });
+    const signEl = document.createElement("div");
+    signEl.className = "letter-sign";
+    signEl.textContent = `${letter.closing || "Love,"} ${cfg.senderName || "Ayush"}`;
+    letterBody.appendChild(signEl);
+  }
+  renderPersonalContent();
 
   function updateLetterPs() {
     const peeks = getPeekCount();

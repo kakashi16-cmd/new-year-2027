@@ -1,70 +1,18 @@
 /**
- * Personalize your private New Year 2027 web page here.
- * Edit any text, names, passcode, or stats — then refresh the page.
+ * Private New Year 2027 Configuration
+ * Sensitive letter, wrapped stats, and bucket list are encrypted with your passcode.
  */
 window.SITE_CONFIG = {
-  // Names
   recipientName: "Anuja",
   senderName: "Ayush",
-
-  // Unlock settings
-  // Target midnight in local time: Jan 1, 2027 00:00:00
   unlockAt: "2027-01-01T00:00:00",
-  // Optional passcode for extra privacy (set to "" to disable passcode prompt)
-  passcode: "09/12/2026",
+  passcodeHash: "17a7f19a9486822e13fe6ad5ca10eeb31adf8b4be0562e227a3badb952f610f7",
   passcodeHint: "A special date (DD/MM/YYYY)",
-
-  // Intro note shown first right after unsealing
-  introTitle: "Happy New Year, Anuja!",
-  introBody:
-    "Before you explore everything inside, Betu, I just wanted to remind you how happy you make me and how grateful I am for every chai, every laugh, and every moment of doing absolutely nothing together in 2026.",
-
-  // 2026 Wrapped stats
-  wrapped: {
-    subtitle: "A little recap of our year together",
-    stats: [
-      { label: "OUR RITUAL", value: "Hum Tum & Chai" },
-      { label: "BEST CORE MEMORY", value: "Doing nothing & nonsense with you" },
-      { label: "PHRASE OF THE YEAR", value: "\"Ek cup chai aur?\"" },
-      { label: "MY FAVORITE PERSON", value: "Strongest & kindest heart ♥" }
-    ],
-    soundtrackTitle: "OUR 2026 SOUNDTRACK",
-    soundtrack: [
-      { title: "Lovers Rock", artist: "TV Girl" },
-      { title: "Visions of Gideon", artist: "Sufjan Stevens" },
-      { title: "The Blonde", artist: "TV Girl" },
-      { title: "Blue Hair", artist: "TV Girl" }
-    ]
-  },
-
-  // Music player (optional: put an .mp3 path in audioSrc, or leave "" to use the built-in warm music-box / ambient synth)
+  saltB64: "IXEfIBLM5KkKb56JjL36rA==",
+  encryptedPayloadB64: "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",
   music: {
     title: "Lovers Rock · Our Midnight Song",
     artist: "Press play for our soundtrack",
     audioSrc: ""
-  },
-
-  // 2027 Bucket List
-  bucketList: [
-    "Have a sunset chai date somewhere new",
-    "Do absolutely nothing together and laugh at nonsense",
-    "Take a spontaneous weekend trip together",
-    "Recreate our favorite photo from 2026",
-    "Go on a late-night drive with Lovers Rock & Blue Hair playing",
-    "Watch the sunrise together without checking phones",
-    "Try a new cafe every month for a year",
-    "Make 2027 the happiest, lightest year for you"
-  ],
-
-  // Heartfelt Midnight Letter (concise & poetic, weaving in key personal points)
-  letter: {
-    heading: "Happy New Year, Anuja!",
-    subheading: "play the song and read the letter, Betu",
-    paragraphs: [
-      "Looking back on 2026, my favorite parts weren't the big days on the calendar — they were the ordinary ones that turned golden just because you were there. Doing absolutely nothing and talking nonsense with you somehow always makes sense, and it makes me happier than I can put into words.",
-      "I know 2026 was weird and tough for you at times, and you've fought through so much to become who you are today. Never forget how far you've come — I'm endlessly proud of your strength, your warmth, and the rare, kind heart you carry.",
-      "As we step into 2027, I promise to help make this your best year yet. All you have to do is bear with my silly, unfunny jokes, keep smiling, and let's make a hundred more memories together."
-    ],
-    closing: "Always rooting for you,"
   }
 };
