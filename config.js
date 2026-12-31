@@ -4,7 +4,7 @@
  */
 window.SITE_CONFIG = {
   // Names
-  recipientName: "My Love",
+  recipientName: "Anuja",
   senderName: "Ayush",
 
   // Unlock settings
@@ -15,30 +15,31 @@ window.SITE_CONFIG = {
   passcodeHint: "Our new year together",
 
   // Intro note shown on the first scalloped card / envelope
-  introTitle: "Happy New Year, My Love!",
+  introTitle: "Happy New Year, Anuja!",
   introBody:
-    "Before you open this, I just want to remind you how much you mean to me and how grateful I am for every chai, every laugh, and every quiet moment we shared in 2026. I put this little corner of the internet together just for us.",
+    "Before you open this, Betu, I just want to remind you how happy you make me and how much fun it is just doing absolutely nothing and nonsense with you — somehow it always makes sense. I put this little corner of the internet together just for you.",
 
   // 2026 Wrapped stats
   wrapped: {
     subtitle: "A little recap of our year together",
     stats: [
       { label: "OUR RITUAL", value: "Hum Tum & Chai" },
-      { label: "BEST CORE MEMORY", value: "Every late evening with you" },
+      { label: "BEST CORE MEMORY", value: "Doing nothing & nonsense with you" },
       { label: "PHRASE OF THE YEAR", value: "\"Ek cup chai aur?\"" },
-      { label: "OUR COMFORT VIBE", value: "Quiet drives & warm lights" }
+      { label: "MY FAVORITE PERSON", value: "Strongest & kindest heart ♥" }
     ],
-    soundtrackTitle: "OUR TOP THREE SOUNDTRACK OF 2026",
+    soundtrackTitle: "OUR 2026 SOUNDTRACK",
     soundtrack: [
-      { title: "Hum Tum", artist: "Chai & Rain" },
-      { title: "Nothing's New", artist: "Rio Romeo" },
-      { title: "Until I Found You", artist: "Stephen Sanchez" }
+      { title: "Lovers Rock", artist: "TV Girl" },
+      { title: "Visions of Gideon", artist: "Sufjan Stevens" },
+      { title: "The Blonde", artist: "TV Girl" },
+      { title: "Blue Hair", artist: "TV Girl" }
     ]
   },
 
   // Music player (optional: put an .mp3 path in audioSrc, or leave "" to use the built-in warm music-box / ambient synth)
   music: {
-    title: "Our Midnight Song",
+    title: "Lovers Rock · Our Midnight Song",
     artist: "Press play for our soundtrack",
     audioSrc: ""
   },
@@ -46,24 +47,25 @@ window.SITE_CONFIG = {
   // 2027 Bucket List
   bucketList: [
     "Have a sunset chai date somewhere new",
+    "Do absolutely nothing together and laugh at nonsense",
     "Take a spontaneous weekend trip together",
-    "Cook a whole dinner together from scratch",
     "Recreate our favorite photo from 2026",
-    "Go on a late-night drive with our playlist",
+    "Go on a late-night drive with Lovers Rock & Blue Hair playing",
     "Watch the sunrise together without checking phones",
     "Try a new cafe every month for a year",
-    "Make a 2027 memory reel twice as long as this one"
+    "Make 2027 the happiest, lightest year for you"
   ],
 
   // Heartfelt Midnight Letter
   letter: {
-    heading: "Happy New Year, My Love!",
-    subheading: "play the song and read the letter",
+    heading: "Happy New Year, Anuja!",
+    subheading: "play the song and read the letter, Betu",
     paragraphs: [
-      "Looking back on 2026, my favorite parts weren't the big days on the calendar — they were the ordinary ones that turned golden just because you were there. The kulhad chai stops, the blurry selfies, the inside jokes, and the way even silence feels easy with you.",
-      "As we step into 2027, my biggest wish is simple: more mornings, more chai, more chaotic little videos in our memories folder, and more quiet moments where it's just hum tum.",
-      "Thank you for being my favorite person, my safe place, and the sweetest part of every single day. Here's to another year of us."
+      "Betu, I was thinking about everything we did and I genuinely wanted to tell you that you make me so happy. It's always so much fun just being with you — doing absolutely nothing and talking nonsense, yet somehow everything still makes sense when it's with you.",
+      "Sometimes I think about everything you've been through, bachpan se abhi tak itna zyada, yet you still kept going. Just remember: you didn't go through all of that for nothing, and don't ever forget how far you've come just because you still have far to go. Some days are worse than others, ik, but as long as you don't give up, they will get better — nothing gets easier, you just get stronger and stronger.",
+      "I don't say it enough, but I am so, so proud of you, Anuja. Very proud to be a friend to someone this strong who inspires me every day. No one really knows how hard you had to fight to become who you are today — someone so strong, so kind, with so much love inside you. How can someone have such a good heart?",
+      "I know 2026 was weird for you and didn't go well, but I promise you I will make 2027 the best year for you. Just bear with my silly, unfunny jokes and stay happy, hehe 😋"
     ],
-    closing: "Forever yours,"
+    closing: "Always rooting for you,"
   }
 };
