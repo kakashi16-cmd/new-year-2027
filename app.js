@@ -197,7 +197,7 @@
   tapToEnterBtn.addEventListener("click", () => {
     window.NewYearFX.stopFireworks();
     showStage(deskStage);
-    openView("desk");
+    openView("intro");
     updateLetterPs();
   });
 

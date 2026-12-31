@@ -1,7 +1,10 @@
 :root {
-  --bg-midnight: #0c1317;
+  --bg-midnight: #120d1d;
   --bg-burgundy: #5e181b;
-  --bg-burgundy-deep: #431013;
+  --bg-burgundy-deep: #381024;
+  --purple-deep: #2e1065;
+  --purple-mid: #6d28d9;
+  --purple-soft: #c4b5fd;
   --cream: #f8e5cf;
   --cream-soft: #fff5e8;
   --ink-burgundy: #5b181b;
@@ -61,7 +64,7 @@ html, body {
 /* ==================== ACT 1: MIDNIGHT GATE ==================== */
 #gateStage {
   background:
-    radial-gradient(circle at 50% 45%, rgba(28, 46, 54, 0.55), rgba(8, 13, 16, 0.96)),
+    radial-gradient(circle at 50% 42%, rgba(91, 33, 182, 0.34), rgba(14, 10, 24, 0.96)),
     repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 36px);
   display: flex;
   flex-direction: column;
@@ -515,8 +518,9 @@ html, body {
 /* ==================== ACT 3: COZY DESK & VINTAGE WRAPPED ==================== */
 #deskStage {
   background:
-    radial-gradient(circle at 50% 15%, rgba(255, 204, 140, 0.18), transparent 55%),
-    linear-gradient(180deg, var(--bg-burgundy) 0%, var(--bg-burgundy-deep) 100%);
+    radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.22), transparent 50%),
+    radial-gradient(circle at 80% 15%, rgba(255, 204, 140, 0.16), transparent 55%),
+    linear-gradient(180deg, var(--bg-burgundy) 0%, #441227 55%, #270d26 100%);
   display: flex;
   flex-direction: column;
 }
@@ -763,7 +767,7 @@ html, body {
 
 .book-chai { background: linear-gradient(135deg, #b45309, #92400e); }
 .book-moments { background: linear-gradient(135deg, #9f1239, #881337); }
-.book-wrapped { background: linear-gradient(135deg, #5b181b, #3f0e11); border: 1px solid rgba(245,211,140,0.3); }
+.book-wrapped { background: linear-gradient(135deg, #6d28d9, #4c1d95); border: 1px solid rgba(196, 181, 253, 0.35); }
 
 .book-label {
   font-family: var(--font-serif);
@@ -1352,9 +1356,26 @@ html, body {
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
+.next-step-btn {
+  margin-top: 16px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, var(--purple-mid), var(--ink-burgundy));
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(76, 29, 149, 0.28);
+  transition: transform 0.2s ease;
+}
+.next-step-btn:hover {
+  transform: translateY(-2px);
+}
+
 .dock-tab.active {
-  background: var(--cream);
-  color: var(--ink-burgundy);
+  background: linear-gradient(135deg, var(--cream), #ede9fe);
+  color: var(--purple-deep);
 }
 
 /* Lightbox */

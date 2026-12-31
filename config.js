@@ -14,10 +14,10 @@ window.SITE_CONFIG = {
   passcode: "2027",
   passcodeHint: "Our new year together",
 
-  // Intro note shown on the first scalloped card / envelope
+  // Intro note shown first right after unsealing
   introTitle: "Happy New Year, Anuja!",
   introBody:
-    "Before you open this, Betu, I just want to remind you how happy you make me and how much fun it is just doing absolutely nothing and nonsense with you — somehow it always makes sense. I put this little corner of the internet together just for you.",
+    "Before you explore everything inside, Betu, I just wanted to remind you how happy you make me and how grateful I am for every chai, every laugh, and every moment of doing absolutely nothing together in 2026.",
 
   // 2026 Wrapped stats
   wrapped: {
@@ -56,15 +56,14 @@ window.SITE_CONFIG = {
     "Make 2027 the happiest, lightest year for you"
   ],
 
-  // Heartfelt Midnight Letter
+  // Heartfelt Midnight Letter (concise & poetic, weaving in key personal points)
   letter: {
     heading: "Happy New Year, Anuja!",
     subheading: "play the song and read the letter, Betu",
     paragraphs: [
-      "Betu, I was thinking about everything we did and I genuinely wanted to tell you that you make me so happy. It's always so much fun just being with you — doing absolutely nothing and talking nonsense, yet somehow everything still makes sense when it's with you.",
-      "Sometimes I think about everything you've been through, bachpan se abhi tak itna zyada, yet you still kept going. Just remember: you didn't go through all of that for nothing, and don't ever forget how far you've come just because you still have far to go. Some days are worse than others, ik, but as long as you don't give up, they will get better — nothing gets easier, you just get stronger and stronger.",
-      "I don't say it enough, but I am so, so proud of you, Anuja. Very proud to be a friend to someone this strong who inspires me every day. No one really knows how hard you had to fight to become who you are today — someone so strong, so kind, with so much love inside you. How can someone have such a good heart?",
-      "I know 2026 was weird for you and didn't go well, but I promise you I will make 2027 the best year for you. Just bear with my silly, unfunny jokes and stay happy, hehe 😋"
+      "Looking back on 2026, my favorite parts weren't the big days on the calendar — they were the ordinary ones that turned golden just because you were there. Doing absolutely nothing and talking nonsense with you somehow always makes sense, and it makes me happier than I can put into words.",
+      "I know 2026 was weird and tough for you at times, and you've fought through so much to become who you are today. Never forget how far you've come — I'm endlessly proud of your strength, your warmth, and the rare, kind heart you carry.",
+      "As we step into 2027, I promise to help make this your best year yet. All you have to do is bear with my silly, unfunny jokes, keep smiling, and let's make a hundred more memories together."
     ],
     closing: "Always rooting for you,"
   }
